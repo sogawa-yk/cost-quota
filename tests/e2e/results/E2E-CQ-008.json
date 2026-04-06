@@ -1,0 +1,28 @@
+{
+  "status": "Pass",
+  "task_id": "cq-task-01c1ccaa",
+  "response": {
+    "task_id": "cq-task-01c1ccaa",
+    "status": "completed",
+    "result": {
+      "issues": [],
+      "summary": {
+        "issue_count": 0,
+        "top_issue_count": 0,
+        "focus_evaluated": [
+          "cost",
+          "limits",
+          "cleanup"
+        ],
+        "completeness": "complete",
+        "incomplete_reasons": null
+      },
+      "evaluation_metadata": {
+        "evaluation_run_id": "eval-ac291227",
+        "started_at": "2026-04-03T07:28:22.090719+00:00",
+        "ended_at": "2026-04-03T07:28:22.091195+00:00",
+        "inventory_snapshot_ref": null
+      }
+    }
+  }
+}

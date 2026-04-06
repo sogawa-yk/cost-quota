@@ -1,0 +1,6 @@
+{
+  "status": "Pass",
+  "core_statements": [
+    "set compute-core quotas /*-core-count*/,  /*-core-ad-count*/ to 3 in compartment member:yuki.sogawa"
+  ]
+}

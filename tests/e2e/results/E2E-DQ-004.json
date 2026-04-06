@@ -1,0 +1,11 @@
+{
+  "status": "Pass",
+  "quota_names": [
+    "member-yuki.sogawa_quota"
+  ],
+  "statements_sample": [
+    "set compute-core quotas /*-core-count*/,  /*-core-ad-count*/ to 3 in compartment member:yuki.sogawa",
+    "zero compute-core quotas /*gpu*/, /*hpc*/, /*high-io*/, /*dense-io*/, /*dvh*/, /*micro*/ in compartment member:yuki.sogawa",
+    "set compute quotas custom-image-count to 3 in compartment member:yuki.sogawa"
+  ]
+}

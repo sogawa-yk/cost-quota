@@ -1,0 +1,265 @@
+{
+  "status": "Pass",
+  "issue_count": 10,
+  "issue_types": [
+    "cleanup_candidate",
+    "limit_near_exhaustion",
+    "cost_spike"
+  ],
+  "response": {
+    "task_id": "cq-task-d0c090a2",
+    "status": "completed",
+    "result": {
+      "issues": [
+        {
+          "issue_id": "ISSUE-75E44666",
+          "issue_type": "cleanup_candidate",
+          "severity": "high",
+          "priority_score": 100,
+          "summary": "compute.instance (ocid1.instance.oc1.a...) が棚卸し候補（スコア 100）",
+          "affected_resources": [
+            {
+              "resource_id": "ocid1.instance.oc1.ap-tokyo-1.aaa111old",
+              "resource_type": "compute.instance"
+            }
+          ],
+          "owner_candidates": [],
+          "main_evidence": [
+            "作成から90日以上経過",
+            "直近の変更なし",
+            "停止またはアイドル状態",
+            "依存先が限定的",
+            "利用実態が低い",
+            "相対的にコストが高い"
+          ],
+          "recommended_action": "継続利用要否を確認し、不要であれば整理候補として扱ってください",
+          "requires_notification": false,
+          "cost_impact": null,
+          "limit_impact": null,
+          "cleanup_score": 100
+        },
+        {
+          "issue_id": "ISSUE-1F3718A6",
+          "issue_type": "cleanup_candidate",
+          "severity": "high",
+          "priority_score": 80,
+          "summary": "compute.instance (ocid1.instance.oc1.a...) が棚卸し候補（スコア 80）",
+          "affected_resources": [
+            {
+              "resource_id": "ocid1.instance.oc1.ap-tokyo-1.aaa222idle",
+              "resource_type": "compute.instance"
+            }
+          ],
+          "owner_candidates": [],
+          "main_evidence": [
+            "作成から90日以上経過",
+            "直近の変更なし",
+            "停止またはアイドル状態",
+            "利用実態が低い"
+          ],
+          "recommended_action": "継続利用要否を確認し、不要であれば整理候補として扱ってください",
+          "requires_notification": false,
+          "cost_impact": null,
+          "limit_impact": null,
+          "cleanup_score": 80
+        },
+        {
+          "issue_id": "ISSUE-9E451F1E",
+          "issue_type": "cost_spike",
+          "severity": "high",
+          "priority_score": 70,
+          "summary": "Compute のコストが前月比で大きく増加",
+          "affected_resources": [],
+          "owner_candidates": [],
+          "main_evidence": [
+            "前月比 +60%",
+            "Compute サービスの差分額: $3,200"
+          ],
+          "recommended_action": "Compute のコスト急増要因を調査し、不要なリソースがあれば停止または整理を検討してください",
+          "requires_notification": true,
+          "cost_impact": {
+            "delta_amount": "3200.0",
+            "delta_ratio": "0.6038",
+            "currency": "USD"
+          },
+          "limit_impact": null,
+          "cleanup_score": null
+        },
+        {
+          "issue_id": "ISSUE-F7B4D038",
+          "issue_type": "cost_spike",
+          "severity": "high",
+          "priority_score": 70,
+          "summary": "Database のコストが前月比で大きく増加",
+          "affected_resources": [],
+          "owner_candidates": [],
+          "main_evidence": [
+            "前月比 +75%",
+            "Database サービスの差分額: $1,200"
+          ],
+          "recommended_action": "Database のコスト急増要因を調査し、不要なリソースがあれば停止または整理を検討してください",
+          "requires_notification": true,
+          "cost_impact": {
+            "delta_amount": "1200.0",
+            "delta_ratio": "0.75",
+            "currency": "USD"
+          },
+          "limit_impact": null,
+          "cleanup_score": null
+        },
+        {
+          "issue_id": "ISSUE-88FCB83D",
+          "issue_type": "cleanup_candidate",
+          "severity": "medium",
+          "priority_score": 60,
+          "summary": "blockstorage.volume (ocid1.volume.oc1.ap-...) が棚卸し候補（スコア 60）",
+          "affected_resources": [
+            {
+              "resource_id": "ocid1.volume.oc1.ap-tokyo-1.bbb333unused",
+              "resource_type": "blockstorage.volume"
+            }
+          ],
+          "owner_candidates": [],
+          "main_evidence": [
+            "作成から90日以上経過",
+            "直近の変更なし",
+            "依存先が限定的",
+            "相対的にコストが高い"
+          ],
+          "recommended_action": "継続利用要否を確認し、不要であれば整理候補として扱ってください",
+          "requires_notification": false,
+          "cost_impact": null,
+          "limit_impact": null,
+          "cleanup_score": 60
+        },
+        {
+          "issue_id": "ISSUE-03C64EC0",
+          "issue_type": "limit_near_exhaustion",
+          "severity": "medium",
+          "priority_score": 50,
+          "summary": "Load Balancer の lb-flexible-count がexceeded状態（使用率 100%）",
+          "affected_resources": [],
+          "owner_candidates": [],
+          "main_evidence": [
+            "使用率: 100%",
+            "現在使用量: 20 / 上限: 20"
+          ],
+          "recommended_action": "Load Balancer の limit が超過しています。至急 limit 緩和申請を検討してください",
+          "requires_notification": false,
+          "cost_impact": null,
+          "limit_impact": {
+            "usage_ratio": "1.0000",
+            "headroom": "0",
+            "risk_level": "exceeded"
+          },
+          "cleanup_score": null
+        },
+        {
+          "issue_id": "ISSUE-7BE83D04",
+          "issue_type": "cost_spike",
+          "severity": "medium",
+          "priority_score": 40,
+          "summary": "Block Volume のコストが前月比で大きく増加",
+          "affected_resources": [],
+          "owner_candidates": [],
+          "main_evidence": [
+            "前月比 +35%",
+            "Block Volume サービスの差分額: $830"
+          ],
+          "recommended_action": "Block Volume のコスト増加が継続するか監視し、必要に応じて対策を検討してください",
+          "requires_notification": false,
+          "cost_impact": {
+            "delta_amount": "830.0",
+            "delta_ratio": "0.3502",
+            "currency": "USD"
+          },
+          "limit_impact": null,
+          "cleanup_score": null
+        },
+        {
+          "issue_id": "ISSUE-890447D2",
+          "issue_type": "limit_near_exhaustion",
+          "severity": "medium",
+          "priority_score": 40,
+          "summary": "Compute の vm-standard-e4-flex-count がcritical状態（使用率 95%）",
+          "affected_resources": [],
+          "owner_candidates": [],
+          "main_evidence": [
+            "使用率: 95%",
+            "現在使用量: 95 / 上限: 100"
+          ],
+          "recommended_action": "Compute の limit が逼迫しています。limit 緩和申請の準備を推奨します",
+          "requires_notification": false,
+          "cost_impact": null,
+          "limit_impact": {
+            "usage_ratio": "0.9500",
+            "headroom": "5",
+            "risk_level": "critical"
+          },
+          "cleanup_score": null
+        },
+        {
+          "issue_id": "ISSUE-A5238BAA",
+          "issue_type": "limit_near_exhaustion",
+          "severity": "medium",
+          "priority_score": 40,
+          "summary": "Block Volume の total-storage-gbs がcritical状態（使用率 95%）",
+          "affected_resources": [],
+          "owner_candidates": [],
+          "main_evidence": [
+            "使用率: 95%",
+            "現在使用量: 47500 / 上限: 50000"
+          ],
+          "recommended_action": "Block Volume の limit が逼迫しています。limit 緩和申請の準備を推奨します",
+          "requires_notification": false,
+          "cost_impact": null,
+          "limit_impact": {
+            "usage_ratio": "0.9500",
+            "headroom": "2500",
+            "risk_level": "critical"
+          },
+          "cleanup_score": null
+        },
+        {
+          "issue_id": "ISSUE-6E43E2F4",
+          "issue_type": "limit_near_exhaustion",
+          "severity": "low",
+          "priority_score": 25,
+          "summary": "Compute の gpu-a10-count がapproaching状態（使用率 88%）",
+          "affected_resources": [],
+          "owner_candidates": [],
+          "main_evidence": [
+            "使用率: 88%",
+            "現在使用量: 7 / 上限: 8"
+          ],
+          "recommended_action": "Compute の limit 使用率が高くなっています。増加傾向を確認の上、必要なら limit 緩和申請を検討してください",
+          "requires_notification": false,
+          "cost_impact": null,
+          "limit_impact": {
+            "usage_ratio": "0.8750",
+            "headroom": "1",
+            "risk_level": "approaching"
+          },
+          "cleanup_score": null
+        }
+      ],
+      "summary": {
+        "issue_count": 10,
+        "top_issue_count": 5,
+        "focus_evaluated": [
+          "cost",
+          "limits",
+          "cleanup"
+        ],
+        "completeness": "complete",
+        "incomplete_reasons": null
+      },
+      "evaluation_metadata": {
+        "evaluation_run_id": "eval-ba00eaa2",
+        "started_at": "2026-04-03T07:38:21.689942+00:00",
+        "ended_at": "2026-04-03T07:38:21.690657+00:00",
+        "inventory_snapshot_ref": null
+      }
+    }
+  }
+}

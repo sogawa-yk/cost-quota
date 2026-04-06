@@ -1,0 +1,14 @@
+{
+  "status": "Pass",
+  "summary": {
+    "issue_count": 10,
+    "top_issue_count": 5,
+    "focus_evaluated": [
+      "cost",
+      "limits",
+      "cleanup"
+    ],
+    "completeness": "complete",
+    "incomplete_reasons": null
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "status": "Pass",
+  "result": {
+    "query_type": "cost_summary",
+    "data": {
+      "total_cost": {
+        "current": 0.0,
+        "previous": null,
+        "delta": null,
+        "currency": "USD"
+      },
+      "cost_by_service": [],
+      "period": {
+        "from": "2026-03-01",
+        "to": "2026-03-31"
+      },
+      "completeness": "partial",
+      "missing_periods": [
+        "2026-03-01 to 2026-03-31"
+      ]
+    },
+    "data_available": true
+  }
+}

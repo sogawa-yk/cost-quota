@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mock-orch
+  namespace: cq
+  labels:
+    app: mock-orch
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mock-orch
+  template:
+    metadata:
+      labels:
+        app: mock-orch
+    spec:
+      imagePullSecrets:
+        - name: ocir
+      containers:
+        - name: mock-orch
+          image: syd.ocir.io/orasejapan/cq-agent:mock-orch-v0.1.0
+          ports:
+            - containerPort: 8000
+          env:
+            - name: CQ_AGENT_URL
+              value: "http://cq-agent"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mock-orch
+  namespace: cq
+spec:
+  selector:
+    app: mock-orch
+  ports:
+    - port: 80
+      targetPort: 8000

@@ -1,0 +1,34 @@
+- generic [ref=e5]:
+  - generic [ref=e6]:
+    - button [ref=e9] [cursor=pointer]:
+      - img
+    - generic [ref=e10]:
+      - button "Readme" [ref=e11] [cursor=pointer]:
+        - generic [ref=e12]: Readme
+      - button "Toggle theme" [ref=e13] [cursor=pointer]:
+        - img
+        - generic [ref=e14]: Toggle theme
+  - generic [ref=e18]:
+    - generic [ref=e21]:
+      - generic [ref=e25]:
+        - img "Avatar for Assistant" [ref=e28]
+        - generic [ref=e32]:
+          - article [ref=e33]: CQ Agent へようこそ。
+          - article [ref=e34]: OCI テナントのコスト分析・limit 監視・棚卸し候補評価を行います。 自然言語でお気軽にお尋ねください。
+          - article [ref=e35]: "例:"
+          - list [ref=e36]:
+            - listitem [ref=e37]: 今月のコスト増加要因を見せて
+            - listitem [ref=e38]: limit 逼迫が近いものを見せて
+            - listitem [ref=e39]: cleanup 候補を優先順で見せて
+            - listitem [ref=e40]: この件を詳しく見せて
+            - listitem [ref=e41]: テナント整理のまとめを見せて
+      - article [ref=e67]: 不要なリソースがないか調べて
+    - generic [ref=e43]:
+      - generic [ref=e44]:
+        - textbox "Type your message here..." [ref=e46]
+        - generic [ref=e47]:
+          - generic [ref=e49]:
+            - img
+          - button [ref=e55] [cursor=pointer]:
+            - img
+      - article [ref=e69]: LLMs can make mistakes. Check important info.
