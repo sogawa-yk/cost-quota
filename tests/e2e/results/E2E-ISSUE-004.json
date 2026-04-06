@@ -1,0 +1,9 @@
+{
+  "status": "Pass",
+  "limit_issues_count": 4,
+  "risk_levels": [
+    "critical",
+    "approaching",
+    "exceeded"
+  ]
+}

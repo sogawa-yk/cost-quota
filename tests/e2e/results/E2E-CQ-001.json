@@ -1,0 +1,11 @@
+{
+  "status": "Pass",
+  "response": {
+    "status": "healthy",
+    "version": "0.1.0",
+    "checks": {
+      "database": "ok",
+      "oci_api": "ok"
+    }
+  }
+}

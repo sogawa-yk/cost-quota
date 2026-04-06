@@ -1,0 +1,11 @@
+{
+  "status": "Pass",
+  "focus_evaluated": [
+    "cost",
+    "limits",
+    "cleanup"
+  ],
+  "total_issues": 0,
+  "issue_types": [],
+  "completeness": "complete"
+}

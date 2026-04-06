@@ -1,0 +1,78 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cq-agent
+  namespace: cq
+  labels:
+    app: cq-agent
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cq-agent
+  template:
+    metadata:
+      labels:
+        app: cq-agent
+    spec:
+      imagePullSecrets:
+        - name: ocir
+      containers:
+        - name: cq-agent
+          image: syd.ocir.io/orasejapan/cq-agent:v0.4.0
+          ports:
+            - containerPort: 8000
+              name: http
+          env:
+            - name: CQ_AUTH_TYPE
+              value: "instance_principal"
+            - name: CQ_OCI_CONFIG_FILE
+              value: "/etc/oci/config"
+            - name: CQ_OCI_CONFIG_PROFILE
+              value: "DEFAULT"
+            - name: CQ_LOG_LEVEL
+              value: "INFO"
+            - name: CQ_CACHE_TTL_SECONDS
+              value: "3600"
+            - name: CQ_RI_AGENT_URL
+              value: "http://ri-agent.ri.svc.cluster.local"
+            - name: CQ_RI_AGENT_TOKEN
+              value: "ri-agent-token-2026"
+            - name: CQ_LITELLM_API_BASE
+              value: "http://litellm.llm.svc.cluster.local:4000"
+            - name: CQ_LITELLM_API_KEY
+              value: "9f7c0de91c7bdb44bfb7d2a36a4d92923b728d1978fa9f41"
+            - name: CQ_LITELLM_MODEL
+              value: "google.gemini-2.5-flash"
+          volumeMounts:
+            - name: oci-config
+              mountPath: /etc/oci
+              readOnly: true
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 30
+          resources:
+            requests:
+              cpu: 250m
+              memory: 256Mi
+            limits:
+              cpu: 1000m
+              memory: 512Mi
+      volumes:
+        - name: oci-config
+          secret:
+            secretName: oci-api-key
+            items:
+              - key: config
+                path: config
+              - key: key
+                path: oci_api_key.pem

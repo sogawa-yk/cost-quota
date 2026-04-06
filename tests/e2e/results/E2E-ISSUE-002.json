@@ -1,0 +1,26 @@
+{
+  "status": "Pass",
+  "cost_issues_count": 3,
+  "compute_issue": {
+    "issue_id": "ISSUE-BC02FC2B",
+    "issue_type": "cost_spike",
+    "severity": "high",
+    "priority_score": 70,
+    "summary": "Compute のコストが前月比で大きく増加",
+    "affected_resources": [],
+    "owner_candidates": [],
+    "main_evidence": [
+      "前月比 +60%",
+      "Compute サービスの差分額: $3,200"
+    ],
+    "recommended_action": "Compute のコスト急増要因を調査し、不要なリソースがあれば停止または整理を検討してください",
+    "requires_notification": true,
+    "cost_impact": {
+      "delta_amount": "3200.0",
+      "delta_ratio": "0.6038",
+      "currency": "USD"
+    },
+    "limit_impact": null,
+    "cleanup_score": null
+  }
+}

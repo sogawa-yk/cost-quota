@@ -1,0 +1,87 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cq-agent-ui
+  namespace: cq
+  labels:
+    app: cq-agent-ui
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cq-agent-ui
+  template:
+    metadata:
+      labels:
+        app: cq-agent-ui
+    spec:
+      imagePullSecrets:
+        - name: ocir
+      containers:
+        - name: cq-agent-ui
+          image: syd.ocir.io/orasejapan/cq-agent:ui-v0.1.0
+          ports:
+            - containerPort: 8080
+              name: http
+          env:
+            - name: CQ_AUTH_TYPE
+              value: "instance_principal"
+            - name: CQ_LOG_LEVEL
+              value: "INFO"
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 30
+          resources:
+            requests:
+              cpu: 250m
+              memory: 256Mi
+            limits:
+              cpu: 1000m
+              memory: 512Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cq-agent-ui
+  namespace: cq
+spec:
+  selector:
+    app: cq-agent-ui
+  ports:
+    - port: 80
+      targetPort: 8080
+      protocol: TCP
+  type: ClusterIP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: cq-agent-ui
+  namespace: cq
+  annotations:
+    oci-native-ingress.oraclecloud.com/healthcheck-protocol: "HTTP"
+    oci-native-ingress.oraclecloud.com/healthcheck-port: "8080"
+    oci-native-ingress.oraclecloud.com/healthcheck-path: "/"
+    oci-native-ingress.oraclecloud.com/healthcheck-return-code: "200"
+spec:
+  ingressClassName: ic
+  rules:
+    - host: cq-ui.sogawa-yk.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: cq-agent-ui
+                port:
+                  number: 80

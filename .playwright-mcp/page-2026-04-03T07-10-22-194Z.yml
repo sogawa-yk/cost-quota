@@ -1,0 +1,31 @@
+- generic [ref=e5]:
+  - generic [ref=e6]:
+    - button [ref=e9] [cursor=pointer]:
+      - img
+    - generic [ref=e10]:
+      - button "Readme" [ref=e11] [cursor=pointer]:
+        - generic [ref=e12]: Readme
+      - button "Toggle theme" [ref=e13] [cursor=pointer]:
+        - img
+        - generic [ref=e14]: Toggle theme
+  - generic [ref=e18]:
+    - generic [ref=e25]:
+      - img "Avatar for Assistant" [ref=e28]
+      - generic [ref=e32]:
+        - article [ref=e33]: CQ Agent へようこそ。
+        - article [ref=e34]: "以下のような質問ができます:"
+        - list [ref=e35]:
+          - listitem [ref=e36]: 今月のコスト増加要因を見せて
+          - listitem [ref=e37]: limit 逼迫が近いものを見せて
+          - listitem [ref=e38]: cleanup 候補を優先順で見せて
+          - listitem [ref=e39]: この件を詳しく見せて
+    - generic [ref=e41]:
+      - generic [ref=e42]:
+        - textbox "Type your message here..." [active] [ref=e44]
+        - generic [ref=e45]:
+          - button [ref=e48] [cursor=pointer]:
+            - img
+          - generic [ref=e49]:
+            - button [disabled]:
+              - img
+      - article [ref=e52]: LLMs can make mistakes. Check important info.

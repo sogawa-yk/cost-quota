@@ -1,0 +1,56 @@
+- generic [ref=e5]:
+  - generic [ref=e6]:
+    - button [ref=e9] [cursor=pointer]:
+      - img
+    - generic [ref=e10]:
+      - button "Readme" [ref=e11] [cursor=pointer]:
+        - generic [ref=e12]: Readme
+      - button "Toggle theme" [ref=e13] [cursor=pointer]:
+        - img
+        - generic [ref=e14]: Toggle theme
+  - generic [ref=e18]:
+    - generic [ref=e21]:
+      - generic [ref=e25]:
+        - img "Avatar for Assistant" [ref=e28]
+        - generic [ref=e32]:
+          - article [ref=e33]: CQ Agent へようこそ。
+          - article [ref=e34]: "以下のような質問ができます:"
+          - list [ref=e35]:
+            - listitem [ref=e36]: 今月のコスト増加要因を見せて
+            - listitem [ref=e37]: limit 逼迫が近いものを見せて
+            - listitem [ref=e38]: cleanup 候補を優先順で見せて
+            - listitem [ref=e39]: この件を詳しく見せて
+      - article [ref=e65]: 今月のコスト増加要因を見せて
+      - generic [ref=e69]:
+        - img "Avatar for Assistant" [ref=e72]
+        - generic [ref=e73]:
+          - generic [ref=e76]:
+            - heading "コスト分析結果" [level=2] [ref=e77]
+            - heading "上位 3 件の issue" [level=2] [ref=e78]
+            - article [ref=e79]: 🔴 1. Compute のコストが前月比で大きく増加
+            - list [ref=e80]:
+              - listitem [ref=e81]: "タイプ: cost_spike"
+              - listitem [ref=e82]: "優先度スコア: 70"
+              - listitem [ref=e83]: "推奨: Compute のコスト急増要因を調査し、不要なリソースがあれば停止または整理を検討してください"
+            - article [ref=e84]: 🔴 2. Database のコストが前月比で大きく増加
+            - list [ref=e85]:
+              - listitem [ref=e86]: "タイプ: cost_spike"
+              - listitem [ref=e87]: "優先度スコア: 70"
+              - listitem [ref=e88]: "推奨: Database のコスト急増要因を調査し、不要なリソースがあれば停止または整理を検討してください"
+            - article [ref=e89]: 🟡 3. Block Volume のコストが前月比で大きく増加
+            - list [ref=e90]:
+              - listitem [ref=e91]: "タイプ: cost_spike"
+              - listitem [ref=e92]: "優先度スコア: 40"
+              - listitem [ref=e93]: "推奨: Block Volume のコスト増加が継続するか監視し、必要に応じて対策を検討してください"
+          - button [ref=e95] [cursor=pointer]:
+            - img
+    - generic [ref=e41]:
+      - generic [ref=e42]:
+        - textbox "Type your message here..." [ref=e44]
+        - generic [ref=e45]:
+          - button [ref=e48] [cursor=pointer]:
+            - img
+          - generic [ref=e49]:
+            - button [disabled]:
+              - img
+      - article [ref=e96]: LLMs can make mistakes. Check important info.

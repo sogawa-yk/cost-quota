@@ -1,0 +1,10 @@
+[project]
+enable_telemetry = false
+
+[UI]
+name = "CQ Agent"
+description = "Cost & Quota Agent — コスト分析・予測、limit/quota 監視、棚卸し候補評価"
+default_expand_messages = true
+
+[meta]
+generated_by = "1.0.0"
